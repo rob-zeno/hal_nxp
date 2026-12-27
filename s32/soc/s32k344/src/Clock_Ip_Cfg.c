@@ -31,6 +31,7 @@ extern "C"{
 #include "StandardTypes.h"
 #include "Clock_Ip.h"
 #include "Clock_Ip_Private.h"
+#include "../../clock_ip_zephyr_dt.h"
 
 /*==================================================================================================
 *                              SOURCE FILE VERSION INFORMATION
@@ -297,14 +298,14 @@ static const Clock_Ip_SelectorConfigType Clock_Ip_SelectorConfigurations_0[CLOCK
     #if CLOCK_IP_CONFIGURED_SELECTORS_0_NO > 6U
     {
         FLEXCANA_CLK,                    /* Clock name associated to selector */
-        AIPS_PLAT_CLK,                    /* Name of the selected input source */
+        CLOCK_IP_DT_SOURCE(flexcana, AIPS_PLAT), /* Name of the selected input source */
     },
     #endif
 
     #if CLOCK_IP_CONFIGURED_SELECTORS_0_NO > 7U
     {
         FLEXCANB_CLK,                    /* Clock name associated to selector */
-        AIPS_PLAT_CLK,                    /* Name of the selected input source */
+        CLOCK_IP_DT_SOURCE(flexcanb, AIPS_PLAT), /* Name of the selected input source */
     },
     #endif
 
@@ -501,7 +502,7 @@ static const Clock_Ip_DividerConfigType Clock_Ip_DividerConfigurations_0[CLOCK_I
     #if CLOCK_IP_CONFIGURED_DIVIDERS_0_NO > 15U
     {
         FLEXCANA_CLK,                    /* name */
-        1U,                              /* value */
+        CLOCK_IP_DT_DIVIDER(flexcana, 1U), /* value */
         {
             0U,
         }
@@ -511,7 +512,7 @@ static const Clock_Ip_DividerConfigType Clock_Ip_DividerConfigurations_0[CLOCK_I
     #if CLOCK_IP_CONFIGURED_DIVIDERS_0_NO > 16U
     {
         FLEXCANB_CLK,                    /* name */
-        1U,                              /* value */
+        CLOCK_IP_DT_DIVIDER(flexcanb, 1U), /* value */
         {
             0U,
         }
